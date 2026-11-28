@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#101813" />
+  <title>Fair Chase — Sniper PvP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="scene"></canvas>
+    <div class="film-grain"></div>
+    <div class="vignette"></div>
+    <header class="topbar hud-only">
+      <a class="brand" href="#" aria-label="Fair Chase home"><span class="brand-mark">FC</span><span>FAIR<span class="brand-light">CHASE</span><small>FIELD DIVISION · IOWA</small></span></a>
+      <div class="match-clock"><span class="live-dot"></span><span id="match-state">LIVE MATCH</span><b id="timer">03:00</b></div>
+      <button class="icon-btn" id="pause-btn" aria-label="Pause match"><span class="pause-icon">Ⅱ</span></button>
+    </header>
+    <section class="score-strip hud-only">
+      <div class="score-side"><span class="avatar">YOU</span><span class="score-name">HUNTER</span><strong id="player-score">000</strong></div>
+      <div class="score-divider"><span>VS</span></div>
+      <div class="score-side rival"><span class="avatar bot">AI</span><span class="score-name">TRACKER 07</span><strong id="bot-score">000</strong></div>
+      <div class="wind-chip"><span class="wind-icon">↗</span><span><small>WIND</small><b id="wind-readout">4 mph</b></span></div>
+    </section>
+    <div class="target-card hud-only" id="target-card"><span class="target-pin"></span><div><small>IN YOUR SECTOR</small><strong id="target-name">SCANNING...</strong></div><span class="target-range" id="target-range">— yd</span></div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="scope-overlay" id="scope-overlay"><div class="scope-circle"><div class="scope-crosshair"><i></i><b></b></div><div class="scope-mark top">·</div><div class="scope-range" id="scope-range">— yd</div></div></div>
+    <div class="shot-flash" id="shot-flash"></div>
+    <div class="bottom-hud hud-only">
+      <div class="weapon-card"><div class="weapon-icon">⌁</div><div><small id="ammo-label">.308 WIN · 150 GR</small><strong id="weapon-label">REMINGTON 700 SPS</strong></div><div class="ammo-count"><b id="ammo-count">5</b><span>/ 5</span></div></div>
+      <div class="breath-meter"><span class="breath-label">BREATH</span><div class="breath-track"><i id="breath-fill"></i></div></div>
+      <div class="controls">
+        <button class="control-btn" id="crouch-btn"><span class="control-glyph">⌄</span><small>CROUCH</small></button>
+        <button class="control-btn" id="breath-btn"><span class="control-glyph">◌</span><small>HOLD BREATH</small></button>
+        <button class="control-btn scope-btn" id="scope-btn"><span class="control-glyph">⊙</span><small>SCOPE <b id="zoom-readout">1×</b></small></button>
+        <button class="shoot-btn" id="shoot-btn"><span class="trigger-mark">✳</span><span>FIRE</span></button>
+      </div>
+    </div>
+    <div class="center-hint hud-only" id="center-hint"><span>DRAG TO SCAN</span><i>·</i><span>LISTEN FOR MOVEMENT</span></div>
+
+    <section class="screen start-screen" id="start-screen">
+      <div class="start-art-shade"></div>
+      <div class="start-content">
+        <div class="eyebrow"><span></span> MIDWEST FIELD TRIALS · SEASON 01</div>
+        <h1>FAIR<br><em>CHASE</em></h1>
+        <div class="title-rule"><span></span><b>SNIPER PvP</b><span></span></div>
+        <p class="hero-copy">One clearing. Two hunters.<br><strong>Make every shot count.</strong></p>
+        <div class="start-meta"><div><small>LOCATION</small><b>IOWA · NORTH RIDGE</b></div><div><small>TIME IN FIELD</small><b>03:00 MIN</b></div><div><small>YOUR RECORD</small><b id="record-line">0 W · 0 L</b></div></div>
+        <button class="primary-btn" id="start-btn"><span>ENTER THE FIELD</span><b>↗</b></button>
+        <button class="loadout-link" id="loadout-open">FIELD KIT <span>↗</span></button>
+        <div class="fair-play"><span>◇</span> FAIR CHASE PROTOCOL <i>·</i> NO PAYWALLS, EVER</div>
+      </div>
+      <div class="start-right"><div class="vertical-label">EST. 2025 &nbsp; / &nbsp; IOWA, USA</div><div class="right-note"><span>01</span><b>HUNT WITH<br>INTENTION</b><small>WIND · RANGE · PATIENCE</small></div></div>
+    </section>
+
+    <section class="screen modal-screen hidden" id="pause-screen">
+      <div class="modal-card"><div class="eyebrow"><span></span> FIELD PAUSED</div><h2>TAKE A<br><em>BREATHER.</em></h2><p>The field is quiet. Your match clock is stopped.</p><button class="primary-btn" id="resume-btn"><span>BACK TO THE FIELD</span><b>↗</b></button><button class="secondary-btn" id="pause-restart">RESTART MATCH</button><button class="text-btn" id="pause-menu">RETURN TO BASE</button></div>
+    </section>
+    <section class="screen modal-screen hidden" id="results-screen">
+      <div class="modal-card results-card"><div class="eyebrow"><span></span> FIELD REPORT · IOWA</div><div class="result-stamp" id="result-stamp">VICTORY</div><h2 id="result-title">A CLEAN<br><em>HUNT.</em></h2><p id="result-subtitle">Good patience. The field remembers.</p><div class="result-score"><div><small>YOUR SCORE</small><b id="result-player-score">000</b></div><span>—</span><div><small>TRACKER 07</small><b id="result-bot-score">000</b></div></div><div class="earnings"><span>FIELD PAYOUT <small id="result-xp">+120 XP</small></span><b><span>¢</span><i id="result-coins">+240</i></b></div><div class="result-stats" id="result-stats"></div><button class="primary-btn" id="again-btn"><span>HUNT AGAIN</span><b>↗</b></button><button class="text-btn" id="results-menu">RETURN TO BASE</button></div>
+    </section>
+    <section class="screen modal-screen hidden" id="kit-screen">
+      <div class="modal-card kit-card"><button class="close-btn" id="kit-close">×</button><div class="eyebrow"><span></span> YOUR FIELD KIT</div><h2>CHOOSE YOUR<br><em>ADVANTAGE.</em></h2><div class="wallet"><span>FIELD CREDITS</span><b>¢ <i id="wallet-value">0</i></b><small>Earned in every match. No purchases.</small></div><div class="gun-list" id="gun-list"></div><div class="kit-note">Each rifle is tuned for its real-world cartridge. Buy once, keep it forever.</div></div>
+    </section>
+    <div class="mobile-tip" id="mobile-tip">DRAG ANYWHERE TO LOOK</div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
